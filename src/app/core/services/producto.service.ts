@@ -17,7 +17,8 @@ export class ProductoService {
   getById(id: number): Observable<Producto>    { return this.http.get<Producto>(`${this.url}/${id}`); }
   create(p: Producto): Observable<Producto>    { return this.http.post<Producto>(this.url, p); }
   update(id: number, p: Producto): Observable<Producto> { return this.http.put<Producto>(`${this.url}/${id}`, p); }
-  delete(id: number): Observable<string>       { return this.http.delete<string>(`${this.url}/${id}`); }
+  delete(id: number): Observable<string>       { return this.http.delete(`${this.url}/${id}`, { responseType: 'text' }); }
+  restaurar(id: number): Observable<string>    { return this.http.put(`${this.url}/${id}/restaurar`, {}, { responseType: 'text' }); }
 
   // Exportaciones — devuelven Blob para descarga directa en el navegador
   exportarExcel(): Observable<Blob> {
@@ -31,11 +32,6 @@ export class ProductoService {
   importarCSV(archivo: File): Observable<string> {
     const form = new FormData();
     form.append('archivo', archivo);
-    return this.http.post<string>(`${this.url}/importar/csv`, form);
-  }
-  importarExcel(archivo: File): Observable<string> {
-    const form = new FormData();
-    form.append('archivo', archivo);
-    return this.http.post<string>(`${this.url}/importar/excel`, form);
+    return this.http.post(`${this.url}/importar/csv`, form, { responseType: 'text' });
   }
 }

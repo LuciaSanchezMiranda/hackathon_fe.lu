@@ -13,10 +13,9 @@
 
 <!-- Importación -->
 <div style="margin-bottom:16px; border:1px solid #ccc; padding:10px; display:inline-block;">
-  <strong>Importar productos:</strong>
-  <input type="file" accept=".csv,.xlsx" (change)="onArchivoSeleccionado($event)" />
+  <strong>Importar productos (CSV):</strong>
+  <input type="file" accept=".csv" (change)="onArchivoSeleccionado($event)" />
   <button (click)="importarCSV()">Importar CSV</button>
-  <button (click)="importarExcel()">Importar Excel</button>
 </div>
 
 <!-- Formulario crear/editar -->
@@ -72,8 +71,9 @@
       <td>{{ p.stock }}</td>
       <td>{{ p.estado ? 'Activo' : 'Inactivo' }}</td>
       <td>
-        <button (click)="editar(p)">Editar</button>
-        <button (click)="eliminar(p)" style="margin-left:4px;">Eliminar</button>
+        <button (click)="editar(p)" [disabled]="!p.estado">Editar</button>
+        <button (click)="eliminar(p)" style="margin-left:4px;" *ngIf="p.estado">Eliminar</button>
+        <button (click)="restaurar(p)" style="margin-left:4px;" *ngIf="!p.estado">Restaurar</button>
       </td>
     </tr>
     <tr *ngIf="productos.length === 0 && !loading">

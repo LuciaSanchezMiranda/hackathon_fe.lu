@@ -49,8 +49,16 @@ export class UsuariosComponent implements OnInit {
   eliminar(u: Usuario) {
     if (!confirm(`¿Desactivar a "${u.nombre}"?`)) return;
     this.svc.delete(u.idUsuario!).subscribe({
-      next: () => { this.mensaje = 'Usuario desactivado'; this.cargar(); },
-      error: ()  => { this.mensaje = 'Error al eliminar'; }
+      next: msg => { this.mensaje = msg; u.estado = false; },
+      error: (err) => { this.mensaje = 'Error al eliminar: ' + (err.error || err.message); }
+    });
+  }
+
+  restaurar(u: Usuario) {
+    if (!confirm(`¿Restaurar a "${u.nombre}"?`)) return;
+    this.svc.restaurar(u.idUsuario!).subscribe({
+      next: msg => { this.mensaje = msg; u.estado = true; },
+      error: (err) => { this.mensaje = 'Error al restaurar: ' + (err.error || err.message); }
     });
   }
 

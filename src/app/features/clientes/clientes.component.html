@@ -48,8 +48,9 @@
       <td>{{ c.email }}</td>
       <td>{{ c.estado ? 'Activo' : 'Inactivo' }}</td>
       <td>
-        <button (click)="editar(c)">Editar</button>
-        <button (click)="eliminar(c)" style="margin-left:4px;">Eliminar</button>
+        <button (click)="editar(c)" [disabled]="!c.estado">Editar</button>
+        <button (click)="eliminar(c)" style="margin-left:4px;" *ngIf="c.estado">Eliminar</button>
+        <button (click)="restaurar(c)" style="margin-left:4px;" *ngIf="!c.estado">Restaurar</button>
       </td>
     </tr>
     <tr *ngIf="clientes.length === 0 && !loading">

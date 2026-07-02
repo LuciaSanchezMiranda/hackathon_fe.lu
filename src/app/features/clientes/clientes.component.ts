@@ -49,8 +49,16 @@ export class ClientesComponent implements OnInit {
   eliminar(c: Cliente) {
     if (!confirm(`¿Desactivar a "${c.nombre}"?`)) return;
     this.svc.delete(c.idCliente!).subscribe({
-      next: () => { this.mensaje = 'Cliente desactivado'; this.cargar(); },
-      error: ()  => { this.mensaje = 'Error al eliminar'; }
+      next: msg => { this.mensaje = msg; c.estado = false; },
+      error: (err) => { this.mensaje = 'Error al eliminar: ' + (err.error || err.message); }
+    });
+  }
+
+  restaurar(c: Cliente) {
+    if (!confirm(`¿Restaurar a "${c.nombre}"?`)) return;
+    this.svc.restaurar(c.idCliente!).subscribe({
+      next: msg => { this.mensaje = msg; c.estado = true; },
+      error: (err) => { this.mensaje = 'Error al restaurar: ' + (err.error || err.message); }
     });
   }
 

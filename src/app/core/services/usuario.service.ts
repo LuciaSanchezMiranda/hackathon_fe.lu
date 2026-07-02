@@ -16,5 +16,6 @@ export class UsuarioService {
   getAll(): Observable<Usuario[]>             { return this.http.get<Usuario[]>(this.url); }
   create(u: Usuario): Observable<Usuario>     { return this.http.post<Usuario>(this.url, u); }
   update(id: number, u: Usuario): Observable<Usuario> { return this.http.put<Usuario>(`${this.url}/${id}`, u); }
-  delete(id: number): Observable<string>      { return this.http.delete<string>(`${this.url}/${id}`); }
+  delete(id: number): Observable<string>      { return this.http.delete(`${this.url}/${id}`, { responseType: 'text' }); }
+  restaurar(id: number): Observable<string>  { return this.http.put(`${this.url}/${id}/restaurar`, {}, { responseType: 'text' }); }
 }

@@ -50,8 +50,9 @@
       <td>{{ u.rol }}</td>
       <td>{{ u.estado ? 'Activo' : 'Inactivo' }}</td>
       <td>
-        <button (click)="editar(u)">Editar</button>
-        <button (click)="eliminar(u)" style="margin-left:4px;">Eliminar</button>
+        <button (click)="editar(u)" [disabled]="!u.estado">Editar</button>
+        <button (click)="eliminar(u)" style="margin-left:4px;" *ngIf="u.estado">Eliminar</button>
+        <button (click)="restaurar(u)" style="margin-left:4px;" *ngIf="!u.estado">Restaurar</button>
       </td>
     </tr>
     <tr *ngIf="usuarios.length === 0 && !loading">

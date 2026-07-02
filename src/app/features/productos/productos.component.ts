@@ -75,8 +75,23 @@ export class ProductosComponent implements OnInit {
   eliminar(p: Producto) {
     if (!confirm(`¿Desactivar "${p.nombre}"?`)) return;
     this.svc.delete(p.idProducto!).subscribe({
-      next: () => { this.mensaje = 'Producto desactivado'; this.cargar(); },
-      error: ()  => { this.mensaje = 'Error al eliminar'; }
+      next: msg => { 
+        this.mensaje = msg;
+        // Actualiza el estado localmente para que se vea el cambio sin recargar
+        p.estado = false;
+      },
+      error: (err) => { this.mensaje = 'Error al eliminar: ' + (err.error || err.message); }
+    });
+  }
+
+  restaurar(p: Producto) {
+    if (!confirm(`¿Restaurar "${p.nombre}"?`)) return;
+    this.svc.restaurar(p.idProducto!).subscribe({
+      next: msg => { 
+        this.mensaje = msg;
+        p.estado = true;
+      },
+      error: (err) => { this.mensaje = 'Error al restaurar: ' + (err.error || err.message); }
     });
   }
 
@@ -109,18 +124,22 @@ export class ProductosComponent implements OnInit {
   }
 
   importarCSV() {
-    if (!this.archivoImport) return;
+    if (!this.archivoImport) {
+      this.mensaje = 'Selecciona un archivo primero';
+      return;
+    }
+    this.loading = true;
     this.svc.importarCSV(this.archivoImport).subscribe({
-      next: msg => { this.mensaje = String(msg); this.cargar(); },
-      error: ()  => { this.mensaje = 'Error al importar CSV'; }
-    });
-  }
-
-  importarExcel() {
-    if (!this.archivoImport) return;
-    this.svc.importarExcel(this.archivoImport).subscribe({
-      next: msg => { this.mensaje = String(msg); this.cargar(); },
-      error: ()  => { this.mensaje = 'Error al importar Excel'; }
+      next: msg => { 
+        this.mensaje = msg; 
+        this.archivoImport = null;
+        this.loading = false;
+        this.cargar(); 
+      },
+      error: (err) => { 
+        this.mensaje = 'Error al importar CSV: ' + (err.error || err.message);
+        this.loading = false;
+      }
     });
   }
 

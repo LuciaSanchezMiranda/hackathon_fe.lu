@@ -17,5 +17,6 @@ export class ClienteService {
   getById(id: number): Observable<Cliente>    { return this.http.get<Cliente>(`${this.url}/${id}`); }
   create(c: Cliente): Observable<Cliente>     { return this.http.post<Cliente>(this.url, c); }
   update(id: number, c: Cliente): Observable<Cliente> { return this.http.put<Cliente>(`${this.url}/${id}`, c); }
-  delete(id: number): Observable<string>      { return this.http.delete<string>(`${this.url}/${id}`); }
+  delete(id: number): Observable<string>      { return this.http.delete(`${this.url}/${id}`, { responseType: 'text' }); }
+  restaurar(id: number): Observable<string>  { return this.http.put(`${this.url}/${id}/restaurar`, {}, { responseType: 'text' }); }
 }
