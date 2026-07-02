@@ -1,56 +1,45 @@
 // ============================================================
-// MODELOS: interfaces que mapean exactamente el JSON del backend
-// Si agregas un campo en la BD y en el backend, agrégalo aquí también
+// MODELOS: mapean el JSON del backend
 // ============================================================
 
-export interface Usuario {
-  idUsuario?: number;
-  nombre: string;
-  usuario: string;
-  password: string;
-  rol: string;       // 'ADMIN' | 'VENDEDOR'
-  estado?: boolean;
+export interface Estudiante {
+  studentId?: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  documentType: string;   // 'DNI' | 'CE' | 'PASS'
+  numberType: string;
+  phone: string;
+  status?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+  deletedAt?: string;
+  restoredAt?: string;
 }
 
-export interface Cliente {
-  idCliente?: number;
-  nombre: string;
-  dni: string;
-  telefono?: string;
-  email?: string;
-  estado?: boolean;
+export interface DetailsEnrollment {
+  idDetailsEnrollment?: number;
+  typePayment: string;    // 'Cash'|'Credit Card'|'Debit Card'|'Transfer'|'Yape'|'Plin'
+  paymentDescription: string;
+  status?: boolean;
+  enrollmentId?: number;
 }
 
-export interface Producto {
-  idProducto?: number;
-  nombre: string;
-  descripcion?: string;
-  categoria: string;
-  precio: number;
-  stock: number;
-  estado?: boolean;
+export interface Enrollment {
+  enrollmentId?: number;
+  registrationDate?: string;
+  studentId: number;
+  idCareer: number;
+  idPromoter: number;
+  totalCost: number;
+  details?: DetailsEnrollment[];
 }
 
-export interface DetalleVenta {
-  idDetalle?: number;
-  producto: Producto;
-  cantidad: number;
-  precioUnitario: number;
-  subtotal?: number;
-}
-
-export interface Venta {
-  idVenta?: number;
-  fecha?: string;
-  cliente: Cliente;
-  usuario: Usuario;
-  total: number;
-  detalles: DetalleVenta[];
-}
-
-// DTO para crear una venta (lo que enviamos al backend)
-export interface VentaRequest {
-  idCliente: number;
-  idUsuario: number;
-  detalles: { idProducto: number; cantidad: number }[];
+// DTO para crear una matrícula completa
+export interface EnrollmentRequest {
+  studentId: number;
+  idCareer: number;
+  idPromoter: number;
+  totalCost: number;
+  details: { typePayment: string; paymentDescription: string }[];
 }

@@ -1,0 +1,78 @@
+<h2>Estudiantes</h2>
+
+<p *ngIf="mensaje" style="color:green;">{{ mensaje }}</p>
+<p *ngIf="loading">Cargando...</p>
+
+<!-- Acciones -->
+<div style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap;">
+  <button (click)="nuevo()">+ Nuevo Estudiante</button>
+  <button (click)="exportarExcel()">Exportar Excel</button>
+  <button (click)="exportarPDF()">Exportar PDF</button>
+</div>
+
+<!-- Importar CSV -->
+<div style="margin-bottom:16px; border:1px solid #ccc; padding:10px; display:inline-block;">
+  <strong>Importar (CSV):</strong>
+  <input type="file" accept=".csv" (change)="onArchivoSeleccionado($event)" />
+  <button (click)="importarCSV()">Importar CSV</button>
+</div>
+
+<!-- Formulario -->
+<div *ngIf="showForm" style="border:1px solid #333; padding:16px; margin-bottom:16px; max-width:500px;">
+  <h3>{{ editando ? 'Editar' : 'Nuevo' }} Estudiante</h3>
+
+  <div style="margin-bottom:8px;"><label>Nombre *</label><br>
+    <input type="text" [(ngModel)]="form.firstName" style="width:100%;" /></div>
+
+  <div style="margin-bottom:8px;"><label>Apellido *</label><br>
+    <input type="text" [(ngModel)]="form.lastName" style="width:100%;" /></div>
+
+  <div style="margin-bottom:8px;"><label>Email *</label><br>
+    <input type="email" [(ngModel)]="form.email" style="width:100%;" /></div>
+
+  <div style="margin-bottom:8px;"><label>Tipo Documento *</label><br>
+    <select [(ngModel)]="form.documentType" style="width:100%;">
+      <option *ngFor="let t of tiposDoc" [value]="t">{{ t }}</option>
+    </select></div>
+
+  <div style="margin-bottom:8px;"><label>Nro. Documento *</label><br>
+    <input type="text" [(ngModel)]="form.numberType" style="width:100%;" /></div>
+
+  <div style="margin-bottom:8px;"><label>Teléfono * (9 dígitos)</label><br>
+    <input type="text" [(ngModel)]="form.phone" maxlength="9" style="width:100%;" /></div>
+
+  <div style="display:flex; gap:8px; margin-top:12px;">
+    <button (click)="guardar()">Guardar</button>
+    <button (click)="cancelar()">Cancelar</button>
+  </div>
+</div>
+
+<!-- Tabla -->
+<table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse;">
+  <thead style="background:#eee;">
+    <tr>
+      <th>ID</th><th>Nombre</th><th>Apellido</th><th>Email</th>
+      <th>Tipo Doc.</th><th>Nro. Doc.</th><th>Teléfono</th><th>Estado</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let e of estudiantes">
+      <td>{{ e.studentId }}</td>
+      <td>{{ e.firstName }}</td>
+      <td>{{ e.lastName }}</td>
+      <td>{{ e.email }}</td>
+      <td>{{ e.documentType }}</td>
+      <td>{{ e.numberType }}</td>
+      <td>{{ e.phone }}</td>
+      <td>{{ e.status ? 'Activo' : 'Inactivo' }}</td>
+      <td>
+        <button (click)="editar(e)" [disabled]="!e.status">Editar</button>
+        <button (click)="eliminar(e)" style="margin-left:4px;" *ngIf="e.status">Eliminar</button>
+        <button (click)="restaurar(e)" style="margin-left:4px;" *ngIf="!e.status">Restaurar</button>
+      </td>
+    </tr>
+    <tr *ngIf="estudiantes.length === 0 && !loading">
+      <td colspan="9" style="text-align:center;">No hay estudiantes</td>
+    </tr>
+  </tbody>
+</table>

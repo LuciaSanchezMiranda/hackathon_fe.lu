@@ -1,0 +1,80 @@
+<h2>Matrículas</h2>
+
+<p *ngIf="mensaje" style="color:green;">{{ mensaje }}</p>
+<p *ngIf="loading">Cargando...</p>
+
+<button (click)="nueva()" style="margin-bottom:10px;">+ Nueva Matrícula</button>
+
+<!-- Formulario nueva matrícula -->
+<div *ngIf="showForm" style="border:1px solid #333; padding:16px; margin-bottom:20px; max-width:560px;">
+  <h3>Nueva Matrícula</h3>
+
+  <div style="margin-bottom:8px;"><label>Estudiante *</label><br>
+    <select [(ngModel)]="form.studentId" style="width:100%;">
+      <option [value]="0">-- Selecciona un estudiante --</option>
+      <option *ngFor="let e of estudiantes" [value]="e.studentId">
+        {{ e.firstName }} {{ e.lastName }} ({{ e.documentType }}: {{ e.numberType }})
+      </option>
+    </select></div>
+
+  <div style="margin-bottom:8px;"><label>ID Carrera *</label><br>
+    <input type="number" [(ngModel)]="form.idCareer" min="1" style="width:100%;" /></div>
+
+  <div style="margin-bottom:8px;"><label>ID Promotor *</label><br>
+    <input type="number" [(ngModel)]="form.idPromoter" min="1" style="width:100%;" /></div>
+
+  <div style="margin-bottom:12px;"><label>Costo Total *</label><br>
+    <input type="number" [(ngModel)]="form.totalCost" min="0.01" step="0.01" style="width:100%;" /></div>
+
+  <!-- Detalles de pago -->
+  <h4 style="margin-bottom:8px;">Detalles de pago</h4>
+  <div *ngFor="let d of details; let i = index"
+       style="border:1px solid #ddd; padding:10px; margin-bottom:8px;">
+    <div style="margin-bottom:6px;"><label>Método de pago *</label><br>
+      <select [(ngModel)]="d.typePayment" style="width:100%;">
+        <option *ngFor="let t of paymentTypes" [value]="t">{{ t }}</option>
+      </select></div>
+    <div style="margin-bottom:6px;"><label>Descripción *</label><br>
+      <input type="text" [(ngModel)]="d.paymentDescription" style="width:100%;"
+             placeholder="Ej: Pago inicial 50%" /></div>
+    <button (click)="quitarDetalle(i)" *ngIf="details.length > 1"
+            style="font-size:12px;">Quitar</button>
+  </div>
+  <button (click)="agregarDetalle()" style="margin-bottom:12px;">+ Agregar pago</button>
+
+  <div style="display:flex; gap:8px; margin-top:8px;">
+    <button (click)="registrar()" [disabled]="loading">
+      {{ loading ? 'Guardando...' : 'Registrar Matrícula' }}
+    </button>
+    <button (click)="cancelar()">Cancelar</button>
+  </div>
+</div>
+
+<!-- Tabla de matrículas -->
+<table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse;">
+  <thead style="background:#eee;">
+    <tr>
+      <th>ID</th><th>Fecha</th><th>Estudiante</th>
+      <th>ID Carrera</th><th>ID Promotor</th><th>Costo Total</th><th>Pagos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let enr of enrollments">
+      <td>{{ enr.enrollmentId }}</td>
+      <td>{{ enr.registrationDate | date:'dd/MM/yyyy HH:mm' }}</td>
+      <td>{{ nombreEstudiante(enr.studentId) }}</td>
+      <td>{{ enr.idCareer }}</td>
+      <td>{{ enr.idPromoter }}</td>
+      <td>S/. {{ enr.totalCost | number:'1.2-2' }}</td>
+      <td>
+        <span *ngFor="let d of enr.details; let last = last">
+          {{ d.typePayment }}<span *ngIf="!last">, </span>
+        </span>
+        <span *ngIf="!enr.details || enr.details.length === 0">—</span>
+      </td>
+    </tr>
+    <tr *ngIf="enrollments.length === 0 && !loading">
+      <td colspan="7" style="text-align:center;">No hay matrículas</td>
+    </tr>
+  </tbody>
+</table>
